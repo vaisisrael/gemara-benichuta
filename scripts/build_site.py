@@ -46,7 +46,6 @@ BASE_PATH = normalize_base_path(
 )
 SITE_NAME = "גמרא למתחילים בניחותא"
 SITE_SUBTITLE = "לימוד תלמוד וגמרא מן המקור — צעד אחר צעד"
-WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/0029VbCtpPOB4hdMMUaLUb0h"
 GA_MEASUREMENT_ID = "G-BBYFSSTE1Z"
 
 GLOSSARY_PATH = ROOT / "he" / "מילון.md"
@@ -665,14 +664,6 @@ def site_footer() -> str:
 </html>'''
 
 
-def whatsapp_signup_html() -> str:
-    return f'''<section class="lesson-signup" aria-label="קבלת עדכונים">
-  <strong>רוצים לקבל עדכון כשעולה שיעור חדש?</strong>
-  <span>הצטרפו לערוץ הווטסאפ השקט של גמרא למתחילים בניחותא. נשלח שם רק עדכונים קצרים וקישור לשיעור באתר.</span>
-  <a class="button secondary" href="{WHATSAPP_CHANNEL_URL}" target="_blank" rel="noopener">קבלו עדכון בווטסאפ</a>
-</section>'''
-
-
 def lesson_href(lesson: Lesson) -> str:
     lesson_number = html.escape(lesson.meta.get("lesson_number", ""), quote=True)
     return f"{BASE_PATH}/he/lessons/{lesson_number}.html"
@@ -789,7 +780,6 @@ def render_lesson_page(lesson: Lesson, next_lesson: Lesson | None = None) -> str
     quiz = lesson_quiz_html(lesson)
     feedback = lesson_feedback_html(lesson)
     prev_next = render_lesson_bottom_nav(next_lesson)
-    whatsapp_signup = whatsapp_signup_html()
 
     return f'''{html_head(f"שיעור {lesson_number} — {title}", meta)}
 <body>
@@ -807,7 +797,6 @@ def render_lesson_page(lesson: Lesson, next_lesson: Lesson | None = None) -> str
     {lesson.html_body}
     {quiz}
     {feedback}
-    {whatsapp_signup}
     {prev_next}
   </article>
 </main>
