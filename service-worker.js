@@ -1,5 +1,5 @@
 const BASE_PATH = '/gemara-benichuta';
-const CACHE_NAME = 'gemara-benichuta-v6';
+const CACHE_NAME = 'gemara-benichuta-v7';
 const OFFLINE_URL = `${BASE_PATH}/he/`;
 
 const CORE_ASSETS = [
@@ -19,7 +19,7 @@ const CORE_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE_ASSETS))
+      .then((cache) => cache.addAll(CORE_ASSETS.map((url) => new Request(url, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });
