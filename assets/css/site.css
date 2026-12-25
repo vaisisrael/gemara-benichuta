@@ -292,6 +292,8 @@ a:hover{text-decoration:underline}
 
 /* משוב שיעור */
 .lesson-feedback{
+  /* הסתרה זמנית של מקטע המשוב בלבד; להסרת ההסתרה יש למחוק את השורה הבאה. */
+  display:none;
   margin:42px 0 0;
   padding:22px;
   background:var(--bg);
